@@ -1,0 +1,274 @@
+#+TITLE: Two flavor neutrino oscillation
+#+HTML_HEAD: <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+#+HTML_HEAD: <script src="wl2js.js"></script>
+
+# Blocks run in Org with ob-wolfram (sci-wolfram): wolframscript on heracles, see the
+# file-local variable at the end.  Every displayed equation is printed by the block
+# above it as TeXForm output.  Figures are drawn in the browser from the derived
+# expressions: a block exports them as ExpressionJSON trees (window.DERIV) and
+# wl2js.js compiles the trees into JavaScript functions.
+# Note: wolframscript -rawterm garbles <|...|> literals that span several lines;
+# use Association[...] for multi-line associations.
+
+#+begin_src wolfram :exports none
+texRules = {"\\text{dm2}" -> "\\Delta m^2", "\\text{En}" -> "E",
+   "\\text{m1}" -> "m_1", "\\text{m2}" -> "m_2", "\\text{mi}" -> "m_i"};
+tex[lhs_String, expr_, suffix_String : ""] := WriteString["stdout",
+   "\\begin{equation*}\n" <> lhs <>
+   StringReplace[ToString[TeXForm[expr]], texRules] <> suffix <>
+   "\n\\end{equation*}\n"];
+#+end_src
+
+#+RESULTS:
+:results:
+:end:
+
+* Two flavor neutrino oscillation
+Every displayed equation below is computed by the Mathematica code above it.
+
+** In vacuum
+*** Mixing
+The flavor states are superpositions of the mass states,
+$|\nu_\alpha\rangle = \sum_i U^*_{\alpha i} |\nu_i\rangle$ ($\alpha = e, \mu$; $i = 1, 2$),
+i.e. $(|\nu_e\rangle, |\nu_\mu\rangle)^T = U^* (|\nu_1\rangle, |\nu_2\rangle)^T$.
+For two flavors $U$ is a rotation by the mixing angle $\theta$; it is real, so $U^* = U$:
+#+begin_src wolfram
+U = {{Cos[\[Theta]], Sin[\[Theta]]}, {-Sin[\[Theta]], Cos[\[Theta]]}};
+tex["U = ", MatrixForm[U]];
+tex["U^* - U = ", MatrixForm[Simplify[Conjugate[U] - U, Element[\[Theta], Reals]]]];
+tex["U U^\\dagger = ", MatrixForm[Simplify[U . ConjugateTranspose[U], Element[\[Theta], Reals]]]]
+#+end_src
+
+#+RESULTS:
+:results:
+\begin{equation*}
+U = \left(
+\begin{array}{cc}
+ \cos (\theta ) & \sin (\theta ) \\
+ -\sin (\theta ) & \cos (\theta ) \\
+\end{array}
+\right)
+\end{equation*}
+\begin{equation*}
+U^* - U = \left(
+\begin{array}{cc}
+ 0 & 0 \\
+ 0 & 0 \\
+\end{array}
+\right)
+\end{equation*}
+\begin{equation*}
+U U^\dagger = \left(
+\begin{array}{cc}
+ 1 & 0 \\
+ 0 & 1 \\
+\end{array}
+\right)
+\end{equation*}
+:end:
+
+*** Hamiltonian
+For an ultra-relativistic neutrino with momentum $p$ the energy of mass state $i$ is
+#+begin_src wolfram
+tex["E_i = \\sqrt{p^2 + m_i^2} \\approx ", Simplify[Normal[Series[Sqrt[p^2 + mi^2], {mi, 0, 2}]], p > 0]]
+#+end_src
+
+#+RESULTS:
+:results:
+\begin{equation*}
+E_i = \sqrt{p^2 + m_i^2} \approx \frac{m_i^2}{2 p}+p
+\end{equation*}
+:end:
+
+With $p \approx E$, the common term $p$ is an overall phase, so in the mass basis
+$H_m = \mathrm{diag}(m_1^2, m_2^2)/(2E)$ and in the flavor basis $H_f = U H_m U^\dagger$
+(from $\langle\nu_\alpha|H|\nu_\beta\rangle = \sum_i U_{\alpha i} E_i U^*_{\beta i}$).
+Removing the trace (another overall phase) leaves only $\Delta m^2 = m_2^2 - m_1^2$:
+#+begin_src wolfram
+Hm = DiagonalMatrix[{m1^2, m2^2}]/(2 En);
+Hf = Simplify[U . Hm . ConjugateTranspose[U], Element[\[Theta], Reals]];
+H0 = FullSimplify[(Hf - Tr[Hf]/2 IdentityMatrix[2]) /. m2 -> Sqrt[m1^2 + dm2]];
+tex["H_f - \\tfrac{1}{2}\\mathrm{tr}(H_f) = ", MatrixForm[H0]]
+#+end_src
+
+#+RESULTS:
+:results:
+\begin{equation*}
+H_f - \tfrac{1}{2}\mathrm{tr}(H_f) = \left(
+\begin{array}{cc}
+ -\frac{\Delta m^2 \cos (2 \theta )}{4 E} & \frac{\Delta m^2 \sin (\theta ) \cos (\theta )}{2 E} \\
+ \frac{\Delta m^2 \sin (\theta ) \cos (\theta )}{2 E} & \frac{\Delta m^2 \cos (2 \theta )}{4 E} \\
+\end{array}
+\right)
+\end{equation*}
+:end:
+
+*** Oscillation probabilities
+After a distance $L \approx t$ the amplitude is
+$\langle \nu_\beta | e^{-i H_f L} | \nu_\alpha \rangle$:
+#+begin_src wolfram
+S = MatrixExp[-I Hf L];
+assume = {Element[{\[Theta], m1, m2, En, L}, Reals], En > 0};
+prob[b_, a_] := FullSimplify[ComplexExpand[Abs[S[[b, a]]]^2], Assumptions -> assume] /.
+    m2 -> Sqrt[m1^2 + dm2] // Simplify;
+Pemu = prob[2, 1];
+Pee = prob[1, 1];
+tex["P(\\nu_e \\to \\nu_\\mu) = ", Pemu];
+tex["P(\\nu_e \\to \\nu_e) + P(\\nu_e \\to \\nu_\\mu) = ", Simplify[Pee + Pemu]]
+#+end_src
+
+#+RESULTS:
+:results:
+\begin{equation*}
+P(\nu_e \to \nu_\mu) = \sin ^2(2 \theta ) \sin ^2\left(\frac{\Delta m^2 L}{4 E}\right)
+\end{equation*}
+\begin{equation*}
+P(\nu_e \to \nu_e) + P(\nu_e \to \nu_\mu) = 1
+\end{equation*}
+:end:
+
+*** Practical units
+Restoring $\hbar c$, with $\Delta m^2$ in eV$^2$, $L$ in km and $E$ in GeV, the
+phase $\Delta m^2 L / (4E)$ becomes $k\, \Delta m^2 L / E$ with
+#+begin_src wolfram
+k = N[UnitConvert[Quantity[1, "Electronvolts"]^2 Quantity[1, "Kilometers"] /
+     (4 Quantity[1, "Gigaelectronvolts"] Quantity["ReducedPlanckConstant"] Quantity["SpeedOfLight"])]];
+PemuUnits = Pemu /. dm2 -> 4 k dm2;
+tex["k = ", k];
+tex["P(\\nu_e \\to \\nu_\\mu) = ", PemuUnits]
+#+end_src
+
+#+RESULTS:
+:results:
+\begin{equation*}
+k = 1.26693
+\end{equation*}
+\begin{equation*}
+P(\nu_e \to \nu_\mu) = \sin ^2(2 \theta ) \sin ^2\left(\frac{1.26693 \Delta m^2 L}{E}\right)
+\end{equation*}
+:end:
+
+*** Dependence on baseline and energy
+The derivation holds for any pair of flavors. At the atmospheric scale
+$\nu_e$ takes part only through the small angle $\theta_{13}$, so atmospheric
+and long-baseline accelerator $\nu_\mu$ disappearance is, to a good
+approximation, two-flavor $\nu_\mu \leftrightarrow \nu_\tau$ oscillation:
+replace $(\nu_e, \nu_\mu)$ by $(\nu_\mu, \nu_\tau)$, with $\theta = \theta_{23} \approx \pi/4$
+and $\Delta m^2 = \Delta m^2_{32} \approx 2.5 \times 10^{-3}$ eV$^2$.
+($\nu_\mu \to \nu_e$ appearance needs three flavors.)
+The probability depends on $L$ and $E$ only through $L/E$, and the first
+maximum of $P(\nu_\mu \to \nu_\tau)$ is at
+#+begin_src wolfram
+pars = {dm2 -> 2.5*^-3, \[Theta] -> Pi/4};
+tex["(L/E)_{\\text{first max}} = ", N[Pi/(2 k dm2)] /. pars, "\\ \\text{km/GeV}"]
+#+end_src
+
+#+RESULTS:
+:results:
+\begin{equation*}
+(L/E)_{\text{first max}} = 495.937\ \text{km/GeV}
+\end{equation*}
+:end:
+
+#+begin_src wolfram :exports results
+tree[e_] := ImportString[ExportString[e, "ExpressionJSON"], "RawJSON"];
+deriv = Association[
+   "vars" -> {"th", "dm2", "L", "En"},
+   "pars" -> <|"th" -> N[Pi/4], "dm2" -> 2.5*^-3|>,
+   "P" -> Association[
+     "mu->tau" -> tree[PemuUnits /. \[Theta] -> th],
+     "mu->mu" -> tree[1 - PemuUnits /. \[Theta] -> th]],
+   "check" -> <|"L" -> 295, "En" -> 0.6, "mu->tau" -> N[PemuUnits /. pars /. {L -> 295, En -> 0.6}]|>];
+WriteString["stdout", "#+begin_export html\n<script>window.DERIV = " <>
+   ExportString[deriv, "RawJSON", "Compact" -> True] <> ";</script>\n#+end_export\n"]
+#+end_src
+
+#+RESULTS:
+:results:
+#+begin_export html
+<script>window.DERIV = {"vars":["th","dm2","L","En"],"pars":{"th":0.7853981633974483,"dm2":2.5e-3},"P":{"mu->tau":["Times",["Power",["Sin",["Times",1.266932679039099,"dm2",["Power","En",-1],"L"]],2],["Power",["Sin",["Times",2,"th"]],2]],"mu->mu":["Plus",1,["Times",-1,["Power",["Sin",["Times",1.266932679039099,"dm2",["Power","En",-1],"L"]],2],["Power",["Sin",["Times",2,"th"]],2]]]},"check":{"L":295,"En":0.6,"mu->tau":0.9998170879950543}};</script>
+#+end_export
+:end:
+
+#+begin_export html
+<div id="fig-LE" style="max-width:720px;height:400px"></div>
+#+end_export
+
+For a fixed baseline the first maximum therefore sits at an energy proportional to $L$:
+#+begin_src wolfram
+tex["E_{\\text{first max}} = ", N[2 k dm2 /Pi] /. pars, "\\ \\text{GeV} \\times L/\\text{km}"]
+#+end_src
+
+#+RESULTS:
+:results:
+\begin{equation*}
+E_{\text{first max}} = 0.00201639\ \text{GeV} \times L/\text{km}
+\end{equation*}
+:end:
+
+e.g. 0.6 GeV for the 295 km baseline of T2K, whose off-axis $\nu_\mu$ beam is
+peaked at this energy, so that $\nu_\mu$ disappearance is maximal there.
+Varying the baseline $L$ moves the pattern in energy:
+
+#+begin_export html
+<div style="max-width:720px">
+  <label>Baseline L = <b id="Lval"></b> km
+    <input id="Lknob" type="range" min="0" max="4.1" step="any" value="2.469822" style="width:100%"></label>
+  <label>Energy E = <b id="Eval"></b> GeV
+    <input id="Eknob" type="range" min="-1.5" max="1.3" step="any" value="-0.221849" style="width:100%"></label>
+  <p id="Pval"></p>
+  <div id="fig-E" style="height:400px"></div>
+  <p id="Pcheck" style="font-size:85%;color:#666"></p>
+</div>
+<script>
+(function () {
+  var D = window.DERIV, P = wl2js.compile(D), app = "mu->tau", dis = "mu->mu";
+  var name = function (b) { return "P(\u03bd<sub>\u03bc</sub> \u2192 \u03bd<sub>" + b + "</sub>)"; };
+  var at = function (L, En) { return Object.assign({}, D.pars, {L: L, En: En}); };
+  var axes = function (x) {
+    return {xaxis: x, yaxis: {title: {text: "Probability"}, range: [-0.02, 1.02]}, margin: {t: 20}};
+  };
+
+  // P versus L/E (E = 1 GeV, so L in km equals L/E in km/GeV)
+  var r = Array.from({length: 1001}, function (_, i) { return 2 * i; });
+  Plotly.newPlot("fig-LE", [
+    {x: r, y: r.map(function (x) { return P(app, at(x, 1)); }), mode: "lines", name: name("\u03c4")},
+    {x: r, y: r.map(function (x) { return P(dis, at(x, 1)); }), mode: "lines", name: name("\u03bc")}
+  ], axes({title: {text: "L/E [km/GeV]"}}), {responsive: true});
+
+  // numerical check of the compiled expression against a Wolfram value
+  var c = D.check, js = P(app, at(c.L, c.En));
+  document.getElementById("Pcheck").textContent = "Numerical check at L = " + c.L +
+    " km, E = " + c.En + " GeV: Wolfram " + c[app].toPrecision(12) + ", JavaScript " +
+    js.toPrecision(12) + ", |difference| = " + Math.abs(js - c[app]).toExponential(1);
+
+  // P versus E for the chosen baseline, with the chosen energy marked
+  var Es = Array.from({length: 4000}, function (_, i) { return Math.pow(10, -1.5 + 2.8 * i / 3999); });
+  var Lk = document.getElementById("Lknob"), Ek = document.getElementById("Eknob");
+  function draw() {
+    var L = Math.pow(10, +Lk.value), E = Math.pow(10, +Ek.value);
+    var pm = P(app, at(L, E)), pe = P(dis, at(L, E));
+    document.getElementById("Lval").textContent = L.toPrecision(4);
+    document.getElementById("Eval").textContent = E.toPrecision(3);
+    document.getElementById("Pval").innerHTML = name("\u03c4") + " = " + pm.toFixed(4) + ", " +
+      name("\u03bc") + " = " + pe.toFixed(4) + ", sum \u2212 1 = " + (pm + pe - 1).toExponential(1);
+    var layout = axes({type: "log", title: {text: "E [GeV]"}});
+    layout.shapes = [{type: "line", x0: E, x1: E, y0: 0, y1: 1, line: {dash: "dot", color: "gray"}}];
+    Plotly.react("fig-E", [
+      {x: Es, y: Es.map(function (En) { return P(app, at(L, En)); }), mode: "lines", name: name("\u03c4")},
+      {x: Es, y: Es.map(function (En) { return P(dis, at(L, En)); }), mode: "lines", name: name("\u03bc")},
+      {x: [E, E], y: [pm, pe], mode: "markers", marker: {size: 9, color: "black"}, showlegend: false}
+    ], layout, {responsive: true});
+  }
+  Lk.addEventListener("input", draw);
+  Ek.addEventListener("input", draw);
+  draw();
+})();
+</script>
+#+end_export
+
+** In matter
+
+# Local Variables:
+# sci-wolfram-remote-directory: "/sshx:heracles:/tmp/"
+# End:

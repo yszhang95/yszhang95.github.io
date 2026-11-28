@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-11-28 Sat 13:05 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Two flavor neutrino oscillation</title>
+<meta name="author" content="Yousen Zhang" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'JavaScript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="wl2js.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Two flavor neutrino oscillation</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org3063394">1. Two flavor neutrino oscillation</a>
+<ul>
+<li><a href="#org4821850">1.1. In vacuum</a>
+<ul>
+<li><a href="#orga88ddc4">1.1.1. Mixing</a></li>
+<li><a href="#org3c9311a">1.1.2. Hamiltonian</a></li>
+<li><a href="#org2afdf5e">1.1.3. Oscillation probabilities</a></li>
+<li><a href="#orgea5b4b9">1.1.4. Practical units</a></li>
+<li><a href="#orgba4464d">1.1.5. Dependence on baseline and energy</a></li>
+</ul>
+</li>
+<li><a href="#org39b3597">1.2. In matter</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3063394" class="outline-2">
+<h2 id="org3063394"><span class="section-number-2">1.</span> Two flavor neutrino oscillation</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Every displayed equation below is computed by the Mathematica code above it.
+</p>
+</div>
+<div id="outline-container-org4821850" class="outline-3">
+<h3 id="org4821850"><span class="section-number-3">1.1.</span> In vacuum</h3>
+<div class="outline-text-3" id="text-1-1">
+</div>
+<div id="outline-container-orga88ddc4" class="outline-4">
+<h4 id="orga88ddc4"><span class="section-number-4">1.1.1.</span> Mixing</h4>
+<div class="outline-text-4" id="text-1-1-1">
+<p>
+The flavor states are superpositions of the mass states,
+\(|\nu_\alpha\rangle = \sum_i U^*_{\alpha i} |\nu_i\rangle\) (\(\alpha = e, \mu\); \(i = 1, 2\)),
+i.e. \((|\nu_e\rangle, |\nu_\mu\rangle)^T = U^* (|\nu_1\rangle, |\nu_2\rangle)^T\).
+For two flavors \(U\) is a rotation by the mixing angle \(\theta\); it is real, so \(U^* = U\):
+</p>
+<div class="org-src-container">
+<pre class="src src-wolfram"><code><span style="font-weight: bold; font-style: italic;">U</span> = {{<span style="font-weight: bold;">Cos</span>[<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>], <span style="font-weight: bold;">Sin</span>[<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>]}, {-<span style="font-weight: bold;">Sin</span>[<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>], <span style="font-weight: bold;">Cos</span>[<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>]}};
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"U = "</span>, <span style="font-weight: bold;">MatrixForm</span>[<span style="font-weight: bold; font-style: italic;">U</span>]];
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"U^* - U = "</span>, <span style="font-weight: bold;">MatrixForm</span>[<span style="font-weight: bold;">Simplify</span>[<span style="font-weight: bold;">Conjugate</span>[<span style="font-weight: bold; font-style: italic;">U</span>] - <span style="font-weight: bold; font-style: italic;">U</span>, <span style="font-weight: bold;">Element</span>[<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>, <span style="font-weight: bold;">Reals</span>]]]];
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"U U^\\dagger = "</span>, <span style="font-weight: bold;">MatrixForm</span>[<span style="font-weight: bold;">Simplify</span>[<span style="font-weight: bold; font-style: italic;">U</span> . <span style="font-weight: bold;">ConjugateTranspose</span>[<span style="font-weight: bold; font-style: italic;">U</span>], <span style="font-weight: bold;">Element</span>[<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>, <span style="font-weight: bold;">Reals</span>]]]]
+</code></pre>
+</div>
+
+\begin{equation*}
+U = \left(
+\begin{array}{cc}
+ \cos (\theta ) & \sin (\theta ) \\
+ -\sin (\theta ) & \cos (\theta ) \\
+\end{array}
+\right)
+\end{equation*}
+\begin{equation*}
+U^* - U = \left(
+\begin{array}{cc}
+ 0 & 0 \\
+ 0 & 0 \\
+\end{array}
+\right)
+\end{equation*}
+\begin{equation*}
+U U^\dagger = \left(
+\begin{array}{cc}
+ 1 & 0 \\
+ 0 & 1 \\
+\end{array}
+\right)
+\end{equation*}
+</div>
+</div>
+<div id="outline-container-org3c9311a" class="outline-4">
+<h4 id="org3c9311a"><span class="section-number-4">1.1.2.</span> Hamiltonian</h4>
+<div class="outline-text-4" id="text-1-1-2">
+<p>
+For an ultra-relativistic neutrino with momentum \(p\) the energy of mass state \(i\) is
+</p>
+<div class="org-src-container">
+<pre class="src src-wolfram"><code><span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"E_i = \\sqrt{p^2 + m_i^2} \\approx "</span>, <span style="font-weight: bold;">Simplify</span>[<span style="font-weight: bold;">Normal</span>[<span style="font-weight: bold;">Series</span>[<span style="font-weight: bold;">Sqrt</span>[<span style="font-weight: bold; font-style: italic;">p</span>^2 + <span style="font-weight: bold; font-style: italic;">mi</span>^2], {<span style="font-weight: bold; font-style: italic;">mi</span>, 0, 2}]], <span style="font-weight: bold; font-style: italic;">p</span> &gt; 0]]
+</code></pre>
+</div>
+
+\begin{equation*}
+E_i = \sqrt{p^2 + m_i^2} \approx \frac{m_i^2}{2 p}+p
+\end{equation*}
+
+<p>
+With \(p \approx E\), the common term \(p\) is an overall phase, so in the mass basis
+\(H_m = \mathrm{diag}(m_1^2, m_2^2)/(2E)\) and in the flavor basis \(H_f = U H_m U^\dagger\)
+(from \(\langle\nu_\alpha|H|\nu_\beta\rangle = \sum_i U_{\alpha i} E_i U^*_{\beta i}\)).
+Removing the trace (another overall phase) leaves only \(\Delta m^2 = m_2^2 - m_1^2\):
+</p>
+<div class="org-src-container">
+<pre class="src src-wolfram"><code><span style="font-weight: bold; font-style: italic;">Hm</span> = <span style="font-weight: bold;">DiagonalMatrix</span>[{<span style="font-weight: bold; font-style: italic;">m1</span>^2, <span style="font-weight: bold; font-style: italic;">m2</span>^2}]/(2 <span style="font-weight: bold; font-style: italic;">En</span>);
+<span style="font-weight: bold; font-style: italic;">Hf</span> = <span style="font-weight: bold;">Simplify</span>[<span style="font-weight: bold; font-style: italic;">U</span> . <span style="font-weight: bold; font-style: italic;">Hm</span> . <span style="font-weight: bold;">ConjugateTranspose</span>[<span style="font-weight: bold; font-style: italic;">U</span>], <span style="font-weight: bold;">Element</span>[<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>, <span style="font-weight: bold;">Reals</span>]];
+<span style="font-weight: bold; font-style: italic;">H0</span> = <span style="font-weight: bold;">FullSimplify</span>[(<span style="font-weight: bold; font-style: italic;">Hf</span> - <span style="font-weight: bold;">Tr</span>[<span style="font-weight: bold; font-style: italic;">Hf</span>]/2 <span style="font-weight: bold;">IdentityMatrix</span>[2]) /. <span style="font-weight: bold; font-style: italic;">m2</span> -&gt; <span style="font-weight: bold;">Sqrt</span>[<span style="font-weight: bold; font-style: italic;">m1</span>^2 + <span style="font-weight: bold; font-style: italic;">dm2</span>]];
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"H_f - \\tfrac{1}{2}\\mathrm{tr}(H_f) = "</span>, <span style="font-weight: bold;">MatrixForm</span>[<span style="font-weight: bold; font-style: italic;">H0</span>]]
+</code></pre>
+</div>
+
+\begin{equation*}
+H_f - \tfrac{1}{2}\mathrm{tr}(H_f) = \left(
+\begin{array}{cc}
+ -\frac{\Delta m^2 \cos (2 \theta )}{4 E} & \frac{\Delta m^2 \sin (\theta ) \cos (\theta )}{2 E} \\
+ \frac{\Delta m^2 \sin (\theta ) \cos (\theta )}{2 E} & \frac{\Delta m^2 \cos (2 \theta )}{4 E} \\
+\end{array}
+\right)
+\end{equation*}
+</div>
+</div>
+<div id="outline-container-org2afdf5e" class="outline-4">
+<h4 id="org2afdf5e"><span class="section-number-4">1.1.3.</span> Oscillation probabilities</h4>
+<div class="outline-text-4" id="text-1-1-3">
+<p>
+After a distance \(L \approx t\) the amplitude is
+\(\langle \nu_\beta | e^{-i H_f L} | \nu_\alpha \rangle\):
+</p>
+<div class="org-src-container">
+<pre class="src src-wolfram"><code><span style="font-weight: bold; font-style: italic;">S</span> = <span style="font-weight: bold;">MatrixExp</span>[-<span style="font-weight: bold;">I</span> <span style="font-weight: bold; font-style: italic;">Hf</span> <span style="font-weight: bold; font-style: italic;">L</span>];
+<span style="font-weight: bold; font-style: italic;">assume</span> = {<span style="font-weight: bold;">Element</span>[{<span style="font-weight: bold; text-decoration: underline;">\[Theta]</span>, <span style="font-weight: bold; font-style: italic;">m1</span>, <span style="font-weight: bold; font-style: italic;">m2</span>, <span style="font-weight: bold; font-style: italic;">En</span>, <span style="font-weight: bold; font-style: italic;">L</span>}, <span style="font-weight: bold;">Reals</span>], <span style="font-weight: bold; font-style: italic;">En</span> &gt; 0};
+<span style="font-weight: bold; font-style: italic;">prob</span>[<span style="font-weight: bold; font-style: italic;">b</span>_, <span style="font-weight: bold; font-style: italic;">a</span>_] := <span style="font-weight: bold;">FullSimplify</span>[<span style="font-weight: bold;">ComplexExpand</span>[<span style="font-weight: bold;">Abs</span>[<span style="font-weight: bold; font-style: italic;">S</span>[[<span style="font-weight: bold; font-style: italic;">b</span>, <span style="font-weight: bold; font-style: italic;">a</span>]]]^2], <span style="font-weight: bold;">Assumptions</span> -&gt; <span style="font-weight: bold; font-style: italic;">assume</span>] /.
+    <span style="font-weight: bold; font-style: italic;">m2</span> -&gt; <span style="font-weight: bold;">Sqrt</span>[<span style="font-weight: bold; font-style: italic;">m1</span>^2 + <span style="font-weight: bold; font-style: italic;">dm2</span>] // <span style="font-weight: bold;">Simplify</span>;
+<span style="font-weight: bold; font-style: italic;">Pemu</span> = <span style="font-weight: bold; font-style: italic;">prob</span>[2, 1];
+<span style="font-weight: bold; font-style: italic;">Pee</span> = <span style="font-weight: bold; font-style: italic;">prob</span>[1, 1];
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"P(\\nu_e \\to \\nu_\\mu) = "</span>, <span style="font-weight: bold; font-style: italic;">Pemu</span>];
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"P(\\nu_e \\to \\nu_e) + P(\\nu_e \\to \\nu_\\mu) = "</span>, <span style="font-weight: bold;">Simplify</span>[<span style="font-weight: bold; font-style: italic;">Pee</span> + <span style="font-weight: bold; font-style: italic;">Pemu</span>]]
+</code></pre>
+</div>
+
+\begin{equation*}
+P(\nu_e \to \nu_\mu) = \sin ^2(2 \theta ) \sin ^2\left(\frac{\Delta m^2 L}{4 E}\right)
+\end{equation*}
+\begin{equation*}
+P(\nu_e \to \nu_e) + P(\nu_e \to \nu_\mu) = 1
+\end{equation*}
+</div>
+</div>
+<div id="outline-container-orgea5b4b9" class="outline-4">
+<h4 id="orgea5b4b9"><span class="section-number-4">1.1.4.</span> Practical units</h4>
+<div class="outline-text-4" id="text-1-1-4">
+<p>
+Restoring \(\hbar c\), with \(\Delta m^2\) in eV\(^2\), \(L\) in km and \(E\) in GeV, the
+phase \(\Delta m^2 L / (4E)\) becomes \(k\, \Delta m^2 L / E\) with
+</p>
+<div class="org-src-container">
+<pre class="src src-wolfram"><code><span style="font-weight: bold; font-style: italic;">k</span> = <span style="font-weight: bold;">N</span>[<span style="font-weight: bold;">UnitConvert</span>[<span style="font-weight: bold;">Quantity</span>[1, <span style="font-style: italic;">"Electronvolts"</span>]^2 <span style="font-weight: bold;">Quantity</span>[1, <span style="font-style: italic;">"Kilometers"</span>] /
+     (4 <span style="font-weight: bold;">Quantity</span>[1, <span style="font-style: italic;">"Gigaelectronvolts"</span>] <span style="font-weight: bold;">Quantity</span>[<span style="font-style: italic;">"ReducedPlanckConstant"</span>] <span style="font-weight: bold;">Quantity</span>[<span style="font-style: italic;">"SpeedOfLight"</span>])]];
+<span style="font-weight: bold; font-style: italic;">PemuUnits</span> = <span style="font-weight: bold; font-style: italic;">Pemu</span> /. <span style="font-weight: bold; font-style: italic;">dm2</span> -&gt; 4 <span style="font-weight: bold; font-style: italic;">k</span> <span style="font-weight: bold; font-style: italic;">dm2</span>;
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"k = "</span>, <span style="font-weight: bold; font-style: italic;">k</span>];
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"P(\\nu_e \\to \\nu_\\mu) = "</span>, <span style="font-weight: bold; font-style: italic;">PemuUnits</span>]
+</code></pre>
+</div>
+
+\begin{equation*}
+k = 1.26693
+\end{equation*}
+\begin{equation*}
+P(\nu_e \to \nu_\mu) = \sin ^2(2 \theta ) \sin ^2\left(\frac{1.26693 \Delta m^2 L}{E}\right)
+\end{equation*}
+</div>
+</div>
+<div id="outline-container-orgba4464d" class="outline-4">
+<h4 id="orgba4464d"><span class="section-number-4">1.1.5.</span> Dependence on baseline and energy</h4>
+<div class="outline-text-4" id="text-1-1-5">
+<p>
+The derivation holds for any pair of flavors. At the atmospheric scale
+\(\nu_e\) takes part only through the small angle \(\theta_{13}\), so atmospheric
+and long-baseline accelerator \(\nu_\mu\) disappearance is, to a good
+approximation, two-flavor \(\nu_\mu \leftrightarrow \nu_\tau\) oscillation:
+replace \((\nu_e, \nu_\mu)\) by \((\nu_\mu, \nu_\tau)\), with \(\theta = \theta_{23} \approx \pi/4\)
+and \(\Delta m^2 = \Delta m^2_{32} \approx 2.5 \times 10^{-3}\) eV\(^2\).
+(\(\nu_\mu \to \nu_e\) appearance needs three flavors.)
+The probability depends on \(L\) and \(E\) only through \(L/E\), and the first
+maximum of \(P(\nu_\mu \to \nu_\tau)\) is at
+</p>
+<div class="org-src-container">
+<pre class="src src-wolfram"><code><span style="font-weight: bold; font-style: italic;">pars</span> = {<span style="font-weight: bold; font-style: italic;">dm2</span> -&gt; 2.5*^-3, <span style="font-weight: bold; text-decoration: underline;">\[Theta]</span> -&gt; <span style="font-weight: bold;">Pi</span>/4};
+<span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"(L/E)_{\\text{first max}} = "</span>, <span style="font-weight: bold;">N</span>[<span style="font-weight: bold;">Pi</span>/(2 <span style="font-weight: bold; font-style: italic;">k</span> <span style="font-weight: bold; font-style: italic;">dm2</span>)] /. <span style="font-weight: bold; font-style: italic;">pars</span>, <span style="font-style: italic;">"\\ \\text{km/GeV}"</span>]
+</code></pre>
+</div>
+
+\begin{equation*}
+(L/E)_{\text{first max}} = 495.937\ \text{km/GeV}
+\end{equation*}
+
+<script>window.DERIV = {"vars":["th","dm2","L","En"],"pars":{"th":0.7853981633974483,"dm2":2.5e-3},"P":{"mu->tau":["Times",["Power",["Sin",["Times",1.266932679039099,"dm2",["Power","En",-1],"L"]],2],["Power",["Sin",["Times",2,"th"]],2]],"mu->mu":["Plus",1,["Times",-1,["Power",["Sin",["Times",1.266932679039099,"dm2",["Power","En",-1],"L"]],2],["Power",["Sin",["Times",2,"th"]],2]]]},"check":{"L":295,"En":0.6,"mu->tau":0.9998170879950543}};</script>
+
+<div id="fig-LE" style="max-width:720px;height:400px"></div>
+
+<p>
+For a fixed baseline the first maximum therefore sits at an energy proportional to \(L\):
+</p>
+<div class="org-src-container">
+<pre class="src src-wolfram"><code><span style="font-weight: bold; font-style: italic;">tex</span>[<span style="font-style: italic;">"E_{\\text{first max}} = "</span>, <span style="font-weight: bold;">N</span>[2 <span style="font-weight: bold; font-style: italic;">k</span> <span style="font-weight: bold; font-style: italic;">dm2</span> /<span style="font-weight: bold;">Pi</span>] /. <span style="font-weight: bold; font-style: italic;">pars</span>, <span style="font-style: italic;">"\\ \\text{GeV} \\times L/\\text{km}"</span>]
+</code></pre>
+</div>
+
+\begin{equation*}
+E_{\text{first max}} = 0.00201639\ \text{GeV} \times L/\text{km}
+\end{equation*}
+
+<p>
+e.g. 0.6 GeV for the 295 km baseline of T2K, whose off-axis \(\nu_\mu\) beam is
+peaked at this energy, so that \(\nu_\mu\) disappearance is maximal there.
+Varying the baseline \(L\) moves the pattern in energy:
+</p>
+
+<div style="max-width:720px">
+  <label>Baseline L = <b id="Lval"></b> km
+    <input id="Lknob" type="range" min="0" max="4.1" step="any" value="2.469822" style="width:100%"></label>
+  <label>Energy E = <b id="Eval"></b> GeV
+    <input id="Eknob" type="range" min="-1.5" max="1.3" step="any" value="-0.221849" style="width:100%"></label>
+  <p id="Pval"></p>
+  <div id="fig-E" style="height:400px"></div>
+  <p id="Pcheck" style="font-size:85%;color:#666"></p>
+</div>
+<script>
+(function () {
+  var D = window.DERIV, P = wl2js.compile(D), app = "mu->tau", dis = "mu->mu";
+  var name = function (b) { return "P(\u03bd<sub>\u03bc</sub> \u2192 \u03bd<sub>" + b + "</sub>)"; };
+  var at = function (L, En) { return Object.assign({}, D.pars, {L: L, En: En}); };
+  var axes = function (x) {
+    return {xaxis: x, yaxis: {title: {text: "Probability"}, range: [-0.02, 1.02]}, margin: {t: 20}};
+  };
+
+  // P versus L/E (E = 1 GeV, so L in km equals L/E in km/GeV)
+  var r = Array.from({length: 1001}, function (_, i) { return 2 * i; });
+  Plotly.newPlot("fig-LE", [
+    {x: r, y: r.map(function (x) { return P(app, at(x, 1)); }), mode: "lines", name: name("\u03c4")},
+    {x: r, y: r.map(function (x) { return P(dis, at(x, 1)); }), mode: "lines", name: name("\u03bc")}
+  ], axes({title: {text: "L/E [km/GeV]"}}), {responsive: true});
+
+  // numerical check of the compiled expression against a Wolfram value
+  var c = D.check, js = P(app, at(c.L, c.En));
+  document.getElementById("Pcheck").textContent = "Numerical check at L = " + c.L +
+    " km, E = " + c.En + " GeV: Wolfram " + c[app].toPrecision(12) + ", JavaScript " +
+    js.toPrecision(12) + ", |difference| = " + Math.abs(js - c[app]).toExponential(1);
+
+  // P versus E for the chosen baseline, with the chosen energy marked
+  var Es = Array.from({length: 4000}, function (_, i) { return Math.pow(10, -1.5 + 2.8 * i / 3999); });
+  var Lk = document.getElementById("Lknob"), Ek = document.getElementById("Eknob");
+  function draw() {
+    var L = Math.pow(10, +Lk.value), E = Math.pow(10, +Ek.value);
+    var pm = P(app, at(L, E)), pe = P(dis, at(L, E));
+    document.getElementById("Lval").textContent = L.toPrecision(4);
+    document.getElementById("Eval").textContent = E.toPrecision(3);
+    document.getElementById("Pval").innerHTML = name("\u03c4") + " = " + pm.toFixed(4) + ", " +
+      name("\u03bc") + " = " + pe.toFixed(4) + ", sum \u2212 1 = " + (pm + pe - 1).toExponential(1);
+    var layout = axes({type: "log", title: {text: "E [GeV]"}});
+    layout.shapes = [{type: "line", x0: E, x1: E, y0: 0, y1: 1, line: {dash: "dot", color: "gray"}}];
+    Plotly.react("fig-E", [
+      {x: Es, y: Es.map(function (En) { return P(app, at(L, En)); }), mode: "lines", name: name("\u03c4")},
+      {x: Es, y: Es.map(function (En) { return P(dis, at(L, En)); }), mode: "lines", name: name("\u03bc")},
+      {x: [E, E], y: [pm, pe], mode: "markers", marker: {size: 9, color: "black"}, showlegend: false}
+    ], layout, {responsive: true});
+  }
+  Lk.addEventListener("input", draw);
+  Ek.addEventListener("input", draw);
+  draw();
+})();
+</script>
+</div>
+</div>
+</div>
+<div id="outline-container-org39b3597" class="outline-3">
+<h3 id="org39b3597"><span class="section-number-3">1.2.</span> In matter</h3>
+<div class="outline-text-3" id="text-1-2">
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: Yousen Zhang</p>
+<p class="date">Created: 2026-11-28 Sat 13:05</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>
